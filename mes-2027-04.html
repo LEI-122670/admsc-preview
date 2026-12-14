@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADMSC — Associação Desportiva Marcial Samora Correia</title>
+<meta name="description" content="Escola de Kenpo e Ju-Jitsu em Samora Correia. Representantes do Kuroishi Ryu Bujutsu em Portugal.">
+<link rel="icon" href="assets/img/favicon-48.png?v=1794240853" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=1794240853">
+<link rel="preload" href="assets/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=1797212655">
+<script>
+document.documentElement.classList.add('js');
+/* Com WebGL 2, o cinto aparece só em 3D: o cinto em SVG (alternativa) não chega a ser desenhado. */
+if ('WebGL2RenderingContext' in window && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('gl3d');
+  /* Estandarte 3D do hero: se vai ser carregado, o PNG do pendão antigo nunca aparece (volta só se o 3D falhar). */
+  var net = navigator.connection;
+  if ('ResizeObserver' in window && !(net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || '')))) document.documentElement.classList.add('flag3d');
+}
+</script>
+<script>
+try {
+  if (!location.hash && !sessionStorage.getItem('admsc-portal')) document.documentElement.classList.add('portal-on');
+} catch (err) {}
+</script>
+<script src="assets/js/site.js?v=1797212655" defer></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/demo.js"></script>
+</head>
+<body>
+<div class="portal" id="portal" aria-hidden="true">
+  <div class="portal__veil" id="portal-veil"></div>
+  <div class="portal__symbol">
+    <img id="portal-symbol" src="assets/img/simbolo-admsc.png" width="640" height="640" alt="">
+  </div>
+</div>
+<section class="hero" id="inicio" tabindex="-1">
+    <img class="hero__photo" src="assets/img/hero.jpg?v=1794233483" alt="Torii ao pôr do sol" fetchpriority="high">
+    <div class="hero__shade"></div>
+  <div class="hero__band"><div class="hero__flag" data-estandarte3d data-base="assets/img/estandarte/" data-src="assets/js/3d/estandarte.js?v=1797212659"></div><img src="assets/img/pendao.png?v=1796830891" alt="" width="240" height="1057"></div>
+  <div class="hero__header"><header class="site-header site-header--overlay">
+  <nav class="site-nav" aria-label="Principal">
+    <a class="brand" href="./" aria-label="ADMSC — Início">
+      <img class="brand__logo" src="assets/img/simbolo-admsc-sm.png?v=1794233685" width="160" height="160" alt="">
+      <span class="brand__name">ADMSC</span>
+    </a>
+
+    <ul class="menu">
+      <li><a href="./" aria-current="page">Início</a></li>
+      <li class="menu__has-sub">
+        <a href="#modalidades">Modalidades <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
+        <div class="submenu">
+          <a href="#kenpo">Kenpo</a>
+          <a href="#jujitsu">Ju-Jitsu</a>
+        </div>
+      </li>
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#senseis">Senseis</a></li>
+            <li><a href="#loja">Loja</a></li>
+            <li><a href="#corpos-sociais">Associação</a></li>
+            <li><a href="#contactos">Contactos</a></li>
+          </ul>
+
+    <div class="actions">
+      <a class="cart" href="#carrinho" aria-label="Carrinho, 0 artigos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart__count">0</span>
+      </a>
+      <a class="login" href="#conta">Login</a>
+      <a class="signup" href="#contactos">Inscreve-te</a>
+
+      <details class="mobile-nav">
+        <summary aria-label="Menu">
+          <svg class="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M9 17h12"/></svg>
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </summary>
+        <div class="mobile-nav__panel">
+          <span class="mobile-nav__brand">ADMSC</span>
+          <div class="mobile-nav__links">
+            <a href="./" aria-current="page">Início</a>
+            <span class="mobile-nav__group">Modalidades</span>
+            <a class="sub" href="#kenpo">Kenpo</a>
+            <a class="sub" href="#jujitsu">Ju-Jitsu</a>
+                        <a href="#sobre">Sobre Nós</a>
+                        <a href="#senseis">Senseis</a>
+                        <a href="#loja">Loja</a>
+                        <a href="#corpos-sociais">Associação</a>
+                        <a href="#contactos">Contactos</a>
+                      </div>
+          <div class="mobile-nav__cta">
+            <a class="btn btn--line" href="#conta">Login</a>
+            <a class="btn btn--red" href="#contactos">Inscreve-te</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </nav>
+</header>
+</div>
+  <div class="hero__body">
+    <div class="hero__copy">
+      <h1>Associação Desportiva Marcial Samora Correia</h1>
+      <p class="hero__motto">Disciplina. Respeito. Superação.</p>
+      <p class="hero__line">Promovemos a prática das artes marciais como um caminho para o desenvolvimento físico, mental e humano.</p>
+      <div class="hero__cta">
+        <a class="btn btn--line" href="#boas-vindas">Saber mais</a>
+        <a class="btn btn--red" href="#contactos">Inscreve-te</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="split split--line" id="boas-vindas">
+    <div class="split__text split__text--left split__text--tall">
+      <h2 class="h2">Bem-vindo à ADMSC</h2>
+      <div class="prose">
+        <p class="prose__lead">Bem-vindo à Associação Desportiva Marcial Samora Correia (ADMSC). Somos uma escola de artes marciais dedicada ao ensino, desenvolvimento e formação humana através da prática de Kenpo e Ju-Jitsu.</p>
+        <p>Representantes do Kuroishi Ryu Bujutsu em Portugal, promovemos a saúde, a disciplina, o respeito e a autodefesa para todas as idades num ambiente seguro e familiar.</p>
+      </div>
+    </div>
+    <div class="ph split__media split__media--tall">[FOTO — treino de grupo no dojo]</div>
+  </section>
+
+  <section class="news-strip" id="noticias">
+    <div class="news-strip__in">
+      <h2 class="h2">Notícias</h2>
+      <div class="news-strip__items" data-rotator="noticias">
+                <a class="news-item is-active" href="#noticias-todas" data-slide>
+          <div class="ph ph--raised news-item__img">[FOTO]</div>
+          <div class="news-item__text">
+            <span class="meta">[DATA]</span>
+            <h3>[TÍTULO DA NOTÍCIA 1]</h3>
+          </div>
+        </a>
+                <a class="news-item" href="#noticias-todas" data-slide>
+          <div class="ph ph--raised news-item__img">[FOTO]</div>
+          <div class="news-item__text">
+            <span class="meta">[DATA]</span>
+            <h3>[TÍTULO DA NOTÍCIA 2]</h3>
+          </div>
+        </a>
+                <a class="news-item" href="#noticias-todas" data-slide>
+          <div class="ph ph--raised news-item__img">[FOTO]</div>
+          <div class="news-item__text">
+            <span class="meta">[DATA]</span>
+            <h3>[TÍTULO DA NOTÍCIA 3]</h3>
+          </div>
+        </a>
+                <a class="news-item" href="#noticias-todas" data-slide>
+          <div class="ph ph--raised news-item__img">[FOTO]</div>
+          <div class="news-item__text">
+            <span class="meta">[DATA]</span>
+            <h3>[TÍTULO DA NOTÍCIA 4]</h3>
+          </div>
+        </a>
+                <a class="news-item" href="#noticias-todas" data-slide>
+          <div class="ph ph--raised news-item__img">[FOTO]</div>
+          <div class="news-item__text">
+            <span class="meta">[DATA]</span>
+            <h3>[TÍTULO DA NOTÍCIA 5]</h3>
+          </div>
+        </a>
+              </div>
+      <div class="news-strip__side">
+        <div class="news-strip__dots" data-rotator="noticias" aria-hidden="true">
+          <span class="is-active" data-slide></span><span data-slide></span><span data-slide></span><span data-slide></span><span data-slide></span>        </div>
+        <a class="news-strip__all" href="#noticias-todas">Ver todas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlights">
+        <div class="highlight">
+      <span class="num">01</span>
+      <h3>Formação Marcial e Humana</h3>
+      <p>Treino técnico aliado ao desenvolvimento de valores éticos, disciplina e autocontrolo.</p>
+    </div>
+        <div class="highlight">
+      <span class="num">02</span>
+      <h3>Representação Nacional</h3>
+      <p>Escola representativa da linha Kuroishi Ryu Bujutsu em Portugal (Kuroishi Ryu Kenpo e Kuroishi Ryu Ju-Jitsu).</p>
+    </div>
+        <div class="highlight">
+      <span class="num">03</span>
+      <h3>Para Todas as Idades</h3>
+      <p>Classes estruturadas desde a infância até ao escalão sénior, com acompanhamento adaptado.</p>
+    </div>
+      </section>
+
+  <section class="modalities" id="modalidades">
+    <div class="section-head wrap-head">
+      <h2 class="h2">Modalidades</h2>
+      <p>[A PREENCHER — frase de introdução às modalidades]</p>
+    </div>
+
+        <div class="belt" data-belt data-cinto3d-src="assets/js/3d/cinto3d.js?v=1797212659">
+      <div class="belt__stage">
+        <svg class="belt__art" viewBox="0 0 1296 640" aria-hidden="true">
+          <g class="belt__tail belt__tail--l">
+            <rect class="belt__cloth" x="598" y="62" width="48" height="615"/>
+            <path class="belt__stitch" d="M608 62v615M622 62v615M636 62v615"/>
+                        <rect class="belt__stripe" x="598" y="434.5" width="48" height="7" style="--i:0;transform-origin:622px 438px"/>
+                        <rect class="belt__stripe" x="598" y="477.5" width="48" height="7" style="--i:1;transform-origin:622px 481px"/>
+                        <rect class="belt__stripe" x="598" y="520.5" width="48" height="7" style="--i:2;transform-origin:622px 524px"/>
+                        <rect class="belt__stripe" x="598" y="563.5" width="48" height="7" style="--i:3;transform-origin:622px 567px"/>
+                      </g>
+          <g class="belt__tail belt__tail--r">
+            <rect class="belt__cloth" x="652" y="62" width="48" height="549"/>
+            <path class="belt__stitch" d="M662 62v549M676 62v549M690 62v549"/>
+            <text class="belt__line-name" transform="translate(672 205) rotate(90)">KUROISHI RYU BUJUTSU</text>
+                        <rect class="belt__stripe" x="652" y="518.5" width="48" height="7" style="--i:0;transform-origin:676px 522px"/>
+                      </g>
+          <g class="belt__half belt__half--l">
+            <rect class="belt__cloth" x="377" y="23" width="275" height="49"/>
+            <path class="belt__stitch" d="M377 35h275M377 47h275M377 60h275"/>
+            <text class="belt__mark" x="408" y="52">ADMSC</text>
+          </g>
+          <g class="belt__half belt__half--r">
+            <rect class="belt__cloth" x="644" y="23" width="275" height="49"/>
+            <path class="belt__stitch" d="M644 35h275M644 47h275M644 60h275"/>
+            <text class="belt__kanji" x="846" y="56" lang="ja">武道</text>
+          </g>
+          <g class="belt__knot">
+            <path d="M607 6l79 6 7 73-90 3z"/>
+            <path class="belt__fold" d="M615 17l68 63"/>
+          </g>
+                    <line class="belt__leader" pathLength="1" x1="406" y1="370" x2="238" y2="370" style="--i:0"/>
+                    <line class="belt__leader" pathLength="1" x1="383" y1="407" x2="238" y2="407" style="--i:1"/>
+                    <line class="belt__leader" pathLength="1" x1="361" y1="444" x2="238" y2="444" style="--i:2"/>
+                    <line class="belt__leader" pathLength="1" x1="338" y1="481" x2="238" y2="481" style="--i:3"/>
+                    <line class="belt__leader" pathLength="1" x1="902" y1="372" x2="1058" y2="372" style="--i:0"/>
+                    <line class="belt__leader" pathLength="1" x1="943" y1="437" x2="1058" y2="437" style="--i:1"/>
+                  </svg>
+        <div class="belt__3d" data-cinto3d data-tex="assets/img/cinto3d/" data-anim="assets/img/cinto3d/cinto_anim.bin?v=1795662641" data-kimono="assets/img/cinto3d/kimono.glb?v=1795662697" hidden></div>
+
+        <div class="belt__side belt__side--kenpo">
+          <div class="belt__intro" id="kenpo">
+            <h3><span lang="ja">拳法</span> Kenpo</h3>
+            <p>O Kenpo é um sistema de artes marciais com origens históricas ligadas ao Chuan-Fa ou &quot;Lei do Punho&quot;. Com raízes associadas à tradição do Templo Shaolin e aos exercícios originais desenvolvidos para fortalecer o corpo e a mente dos praticantes, o Kenpo é uma disciplina completa de autodefesa e desenvolvimento pessoal.</p>
+            <a class="belt__more" href="#modalidade-kenpo">Saber mais sobre Kenpo</a>
+          </div>
+          <ul class="belt__rows">
+                        <li style="--y:370;--i:0"><i lang="ja" aria-hidden="true">一</i><strong>Infantis</strong><span>3–6 anos</span></li>
+                        <li style="--y:407;--i:1"><i lang="ja" aria-hidden="true">二</i><strong>Iniciados</strong><span>7–10 anos</span></li>
+                        <li style="--y:444;--i:2"><i lang="ja" aria-hidden="true">三</i><strong>Juvenis</strong><span>11–13 anos</span></li>
+                        <li style="--y:481;--i:3"><i lang="ja" aria-hidden="true">四</i><strong>Seniores</strong><span>14+ anos</span></li>
+                      </ul>
+          <a class="belt__cta" href="#contactos">Experimentar Kenpo</a>
+        </div>
+
+        <div class="belt__side belt__side--jujitsu">
+          <div class="belt__intro" id="jujitsu">
+            <h3><span lang="ja">柔術</span> Ju-Jitsu</h3>
+            <p>O Ju-Jitsu é uma arte marcial tradicional japonesa cujo significado se traduz em &quot;arte da flexibilidade&quot; ou &quot;arte da doçura&quot;. Esta disciplina baseia-se na aplicação de técnicas eficientes de projeções, alavancas articulares, estrangulamentos e controlo do oponente, permitindo maximizar a eficácia através do aproveitamento da força do adversário.</p>
+            <a class="belt__more" href="#modalidade-ju-jitsu">Saber mais sobre Ju-Jitsu</a>
+          </div>
+          <p class="belt__tag" style="--y:372;--i:0"><strong>Kuroishi Ryu Bujutsu</strong> <span>linha</span></p>
+          <ul class="belt__rows">
+                        <li style="--y:437;--i:1"><i lang="ja" aria-hidden="true">一</i><strong>Sénior</strong><span>Todas as idades</span></li>
+                      </ul>
+          <a class="belt__cta" href="#contactos">Experimentar Ju-Jitsu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="members" id="membros">
+        <div class="members__bg members__bg--ph" aria-hidden="true"><span>[FOTO DE FUNDO — grupo da associação]</span></div>
+        <div class="members__in">
+      <div class="members__copy">
+        <h2 class="h2">Conhece os membros</h2>
+        <p class="lead">A direção e as pessoas por trás da associação.</p>
+        <a class="btn btn--line" href="#corpos-sociais" data-modal-open="corpos-sociais">Ver a direção</a>
+      </div>
+      <a class="members__faces" href="#corpos-sociais" data-modal-open="corpos-sociais" aria-label="Ver os 12 membros dos corpos sociais">
+            <span class="octo octo--lead">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+      <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+      <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+      <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+      <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+          <span class="members__more">+ 7 membros</span>
+      </a>
+    </div>
+  </section>
+
+  <dialog class="modal modal--wide" id="corpos-sociais" aria-labelledby="corpos-sociais-title">
+    <div class="modal__head">
+      <div>
+        <h2 id="corpos-sociais-title">A Associação</h2>
+        <p class="modal__sub">Membros da Associação de Artes Marciais</p>
+      </div>
+      <a class="modal__close" href="#membros" data-modal-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+    <div class="cs">
+      <div class="cs__intro">
+        <h3>Corpos Sociais</h3>
+        <nav class="cs__nav" aria-label="Corpos sociais">
+          <a href="#cs-direcao">Direção</a><span aria-hidden="true">·</span><a href="#cs-mesa-da-assembleia-geral">Assembleia</a><span aria-hidden="true">·</span><a href="#cs-conselho-fiscal">Fiscal</a>
+        </nav>
+      </div>
+            <div class="cs__group" id="cs-direcao">
+        <h4>Direção</h4>
+        <ul class="cs__list">
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">Luís da Silva Coelho</span>
+            <span class="cs__role">Presidente</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">Gonçalo Ferreira Coelho</span>
+            <span class="cs__role">Vice-Presidente</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">Sofia Silva</span>
+            <span class="cs__role">Tesoureira</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">Fábio Miguel Ferreiro do Carmo</span>
+            <span class="cs__role">Vogal</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">João Paulo Matos Nascimento Ferreira</span>
+            <span class="cs__role">Vogal</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">João Paulo do Carmo David Ganhão</span>
+            <span class="cs__role">Vogal</span>
+          </li>
+                  </ul>
+      </div>
+            <div class="cs__group" id="cs-mesa-da-assembleia-geral">
+        <h4>Mesa da Assembleia Geral</h4>
+        <ul class="cs__list">
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">Paulo Silva Esfola</span>
+            <span class="cs__role">Presidente</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">Rodrigo Amaral Rego</span>
+            <span class="cs__role">Secretário</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">João Paulo Almeida Marques Pinto</span>
+            <span class="cs__role">Vogal</span>
+          </li>
+                  </ul>
+      </div>
+            <div class="cs__group" id="cs-conselho-fiscal">
+        <h4>Conselho Fiscal</h4>
+        <ul class="cs__list">
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">Sílvia Marisa Soares Maximiliano de Oliveira</span>
+            <span class="cs__role">Presidente</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">David José dos Santos Albino</span>
+            <span class="cs__role">Secretário</span>
+          </li>
+                    <li>
+                <span class="octo">
+            <span class="octo__ph">[FOTO]</span>
+          </span>
+              <span class="cs__name">Samuel Alexandre Monteiro Soares</span>
+            <span class="cs__role">Vogal</span>
+          </li>
+                  </ul>
+      </div>
+          </div>
+  </dialog>
+
+  <section class="academy" id="academia" data-academy>
+    <img class="academy__photo" src="assets/img/academia.jpg?v=1794247634" alt="Entrada da academia, com um torii vermelho pintado na parede" decoding="async">
+    <div class="academy__shade"></div>
+    <div class="academy__in">
+      <div class="academy__copy">
+      <h2 class="h2 academy__item" style="--i:0">A nossa academia</h2>
+      <p class="academy__lead academy__item" style="--i:1">Visita as nossas instalações e conhece de perto a nossa escola. O nosso empenho reside em proporcionar um ambiente seguro, profissional e focado no crescimento desportivo e pessoal de cada atleta.</p>
+      <p class="academy__addr academy__item" style="--i:2"><span>Rua Almirante Cândido dos Reis, 36-B</span> · <span>2135-259 Samora Correia, Portugal</span></p>
+      <div class="academy__cta academy__item" style="--i:3">
+        <a class="btn btn--red" href="#horarios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ver horários</a>
+        <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Almirante%20C%C3%A2ndido%20dos%20Reis%2C%2036-B%2C%202135-259%20Samora%20Correia%2C%20Portugal" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+      </div>
+
+      <div class="academy__side">
+      <div class="academy__scroll" data-scroll>
+        <svg class="academy__cord" viewBox="0 0 540 38" aria-hidden="true"><path d="M60 37L270 7L480 37"/><circle cx="270" cy="6" r="4.500"/></svg>
+        <div class="academy__rod"></div>
+        <div class="academy__sheet" data-scroll-sheet>
+          <div class="academy__map" data-map data-address="Rua Almirante Cândido dos Reis, 36-B, 2135-259 Samora Correia, Portugal">
+            <svg class="academy__streets" viewBox="0 0 268 268" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 52L268 38M0 168L268 118M0 250L268 258M58 0L82 268M196 0L170 268"/></svg>
+            <svg class="academy__pin" width="30" height="42" viewBox="0 0 30 42" aria-hidden="true"><path d="M15 0C6.7 0 0 6.7 0 15c0 10.500 15 27 15 27s15-16.500 15-27C30 6.700 23.300 0 15 0z"/><circle cx="15" cy="15" r="5.500"/></svg>
+            <a class="btn btn--line" data-map-load href="https://www.openstreetmap.org/search?query=Rua%20Almirante%20C%C3%A2ndido%20dos%20Reis%2C%2036-B%2C%202135-259%20Samora%20Correia%2C%20Portugal">Mostrar mapa</a>
+          </div>
+        </div>
+        <div class="academy__rod academy__rod--bottom"></div>
+      </div>
+      <small class="academy__note academy__item" style="--i:5">O mapa é carregado a partir do Google Maps só depois de clicar.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="sobre">
+   <div class="about__in">
+    <div class="about__head">
+      <h2 class="h2">Sobre Nós</h2>
+    </div>
+
+    <article class="about__row">
+      <div class="about__media" data-rotator="historia">
+        <div class="about__slide is-active about__ph" data-slide><span>[FOTO 1 — História e Missão]</span></div><div class="about__slide about__ph" data-slide><span>[FOTO 2 — História e Missão]</span></div><div class="about__slide about__ph" data-slide><span>[FOTO 3 — História e Missão]</span></div>      </div>
+      <div class="about__text">
+        <h3 class="about__title">A Nossa História e Missão</h3>
+        <p>A Associação Desportiva Marcial Samora Correia tem como propósito a promoção e o ensino das artes marciais na comunidade, aliando a preparação física à transmissão de valores morais fundamentais.</p><p>Como representantes do Kuroishi Ryu Bujutsu em Portugal, enquadramos a nossa prática em duas linhas marciais de excelência: Kuroishi Ryu Kenpo e Kuroishi Ryu Ju-Jitsu. Atualmente, a nossa escola acolhe cerca de 110 atletas de diversos escalões etários, consolidando um percurso de dedicação, espírito de equipa e compromisso com o bem-estar dos nossos alunos.</p>      </div>
+    </article>
+
+    <article class="about__row">
+      <div class="about__media about__media--values" data-rotator="valores">
+        <img class="about__slide is-active" src="assets/img/sobre/valores-respeito.jpg?v=1796851585" alt="Respeito e Humildade" loading="lazy" decoding="async" data-slide><div class="about__slide about__ph" data-slide><span>[FOTO 2 — Disciplina e Autocontrolo]</span></div><div class="about__slide about__ph" data-slide><span>[FOTO 3 — Saúde e Bem-Estar]</span></div>      </div>
+      <div class="about__text">
+        <h3 class="about__title">A Nossa Visão e Valores</h3>
+        <p>Acreditamos que a prática das artes marciais é um caminho contínuo de autoaperfeiçoamento. O nosso trabalho foca-se na formação integral do cidadão, promovendo:</p>
+        <div class="values" data-rotator="valores" data-overlay>
+                    <div class="value is-active" data-slide>
+            <span class="num">01</span>
+            <div><h4>Respeito e Humildade</h4><p>Valorização dos colegas, treinadores e comunidade.</p></div>
+          </div>
+                    <div class="value" data-slide>
+            <span class="num">02</span>
+            <div><h4>Disciplina e Autocontrolo</h4><p>Desenvolvimento da capacidade de concentração, resiliência e gestão emocional.</p></div>
+          </div>
+                    <div class="value" data-slide>
+            <span class="num">03</span>
+            <div><h4>Saúde e Bem-Estar</h4><p>Promoção da condição física, equilíbrio mental e hábitos de vida saudáveis.</p></div>
+          </div>
+                  </div>
+      </div>
+    </article>
+
+    <div class="about__count">
+      <div class="about__media about__media--band" data-rotator="atletas">
+        <div class="about__slide is-active about__ph" data-slide><span>[FOTO 1 — Atletas]</span></div><div class="about__slide about__ph" data-slide><span>[FOTO 2 — Atletas]</span></div><div class="about__slide about__ph" data-slide><span>[FOTO 3 — Atletas]</span></div>      </div>
+      <div class="about__shade"></div>
+      <p class="about__stat">
+        <span>Cerca de</span>
+        <strong>110</strong>
+        <span>atletas de diversos escalões etários</span>
+      </p>
+    </div>
+   </div>
+  </section>
+
+  <section class="wrap-section calendar" id="calendario">
+    <div class="calendar__main">
+      <div class="section-head">
+        <h2 class="h2">Calendário</h2>
+        <div class="calendar__nav">
+          <a href="mes-2027-03.html#calendario" rel="nofollow" aria-label="Mês anterior" data-cal-dir="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+          <span aria-live="polite">Abril 2027</span>
+          <a href="mes-2027-05.html#calendario" rel="nofollow" aria-label="Mês seguinte" data-cal-dir="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="cal">
+        <span class="cal__wd">Seg</span><span class="cal__wd">Ter</span><span class="cal__wd">Qua</span><span class="cal__wd">Qui</span><span class="cal__wd">Sex</span><span class="cal__wd">Sáb</span><span class="cal__wd">Dom</span>                <div class="cal__cell cal__cell--out">
+                            </div>
+                <div class="cal__cell cal__cell--out">
+                            </div>
+                <div class="cal__cell cal__cell--out">
+                            </div>
+                <div class="cal__cell">
+          <span class="cal__n">1</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">2</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">3</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">4</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">5</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">6</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">7</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">8</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">9</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">10</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">11</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">12</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">13</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">14</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">15</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">16</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">17</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">18</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">19</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">20</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">21</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">22</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">23</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">24</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">25</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">26</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">27</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">28</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">29</span>                  </div>
+                <div class="cal__cell">
+          <span class="cal__n">30</span>                  </div>
+                <div class="cal__cell cal__cell--out">
+                            </div>
+                <div class="cal__cell cal__cell--out">
+                            </div>
+              </div>
+      <div class="cal__legend">
+        <span><i class="key key--today"></i>Hoje</span>
+        <span><i class="key key--event"></i>Evento</span>
+      </div>
+    </div>
+    <div class="calendar__side">
+      <h3>Próximos eventos</h3>
+            <p class="empty">Sem eventos agendados.</p>
+          </div>
+  </section>
+
+  <section class="senseis" id="senseis" data-senseis>
+    <div class="senseis__col">
+      <h2 class="h2">Senseis</h2>
+      <p class="senseis__lead">[A PREENCHER — frase curta de introdução]</p>
+            <ol class="lineage">
+                <li class="lineage__dan top">
+          <div class="lineage__mark" aria-hidden="true"><b>六段</b><small>6.º Dan</small></div>
+          <ul class="lineage__names">
+                        <li><button class="lineage__who" type="button" data-i="0" aria-pressed="false" aria-controls="senseis-palco">
+              <i aria-hidden="true"></i>
+              <span><strong>Shihan Luís Coelho</strong><small>Diretor Técnico da ADMSC</small></span>
+              <span class="sr-only">, 6.º Dan</span>
+            </button></li>
+                      </ul>
+        </li>
+              </ol>
+          </div>
+
+    <div class="senseis__stage" id="senseis-palco" data-stage aria-live="polite">
+      <div class="senseis__empty" data-stage-empty hidden>
+        <p><span class="senseis__hint--hover">Passa o rato sobre um sensei para o conhecer. Clica no nome para o fixar.</span><span class="senseis__hint--touch">Toca no nome de um sensei para o conheceres.</span></p>
+        <svg class="senseis__arrow" width="40" height="12" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h36M31 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <span class="senseis__bg" aria-hidden="true" lang="ja">先生</span>
+            <article class="senseis__card" data-card="0">
+        <div class="senseis__photo ph ph--raised senseis__ph"><span>[FOTO — Shihan Luís Coelho, corpo inteiro, fundo recortado]</span><svg viewBox="0 0 120 260" aria-hidden="true"><circle cx="60" cy="28" r="20"/><path d="M34 56h52l14 92H20z"/><rect x="18" y="136" width="84" height="10"/><path d="M28 150h30l-4 106H38zM62 150h30l-6 106H72z"/></svg></div>        <div class="senseis__info">
+          <p class="senseis__dan" lang="ja">六段</p>
+          <h3>Shihan Luís Coelho</h3>
+          <p class="senseis__role">Diretor Técnico da ADMSC</p>          <div class="ranks"><div class="row"><strong>6.º Dan</strong><span>Kenpo · Kuroishi Ryu Bujutsu</span></div><div class="row"><strong>3.º Dan</strong><span>Ju-Jitsu · Kuroishi Ryu Bujutsu</span></div><div class="row"><strong>Maestro</strong><span>Ju-Jitsu · Kuroishi Ryu Bujutsu</span></div></div>                    <a class="btn btn--red" href="#sensei-1">Descobrir mais</a>
+                    <p class="senseis__pinned" data-pinned hidden><i aria-hidden="true"></i>Fixado</p>
+        </div>
+      </article>
+          </div>
+  </section>
+
+    <dialog class="modal modal--sensei" id="sensei-1" aria-labelledby="sensei-1-nome">
+    <div class="modal--sensei__media"><div class="modal--sensei__photo ph ph--raised senseis__ph"><span>[FOTO — Shihan Luís Coelho, corpo inteiro, fundo recortado]</span><svg viewBox="0 0 120 260" aria-hidden="true"><circle cx="60" cy="28" r="20"/><path d="M34 56h52l14 92H20z"/><rect x="18" y="136" width="84" height="10"/><path d="M28 150h30l-4 106H38zM62 150h30l-6 106H72z"/></svg></div></div>
+    <div class="modal--sensei__body">
+      <a class="modal__close" href="#senseis" data-modal-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+      <p class="senseis__dan" lang="ja">六段</p>
+      <h2 id="sensei-1-nome">Shihan Luís Coelho</h2>
+      <p class="senseis__role">Diretor Técnico da ADMSC</p>      <div class="ranks"><div class="row"><strong>6.º Dan</strong><span>Kenpo · Kuroishi Ryu Bujutsu</span></div><div class="row"><strong>3.º Dan</strong><span>Ju-Jitsu · Kuroishi Ryu Bujutsu</span></div><div class="row"><strong>Maestro</strong><span>Ju-Jitsu · Kuroishi Ryu Bujutsu</span></div></div>      <h3>Percurso</h3>
+      <div class="prose"><p>O Shihan Luís Coelho conta com um percurso dedicado ao ensino e desenvolvimento das artes marciais. Como Mestre, Treinador de Karate (certificado pelo IPDJ), Técnico de Exercício Físico (certificado pelo IPDJ) e Diretor Técnico da Associação Desportiva Marcial Samora Correia (ADMSC), orienta a formação técnica e filosófica de atletas de todas as idades, aliando a componente prática ao rigor e à disciplina marcial.</p><p>É o representante oficial do Kuroishi Ryu Bujutsu em Portugal, ostentando o 6.º Dan de Kenpo e o 3.º Dan de Ju-Jitsu pela mesma organização internacional, onde possui também a graduação de Maestro de Ju-Jitsu.</p><p>Ao longo da sua carreira, obteve diversas certificações e graduações de destaque, entre as quais o título de Shihan (6.º Dan) em Kuroishi Ryu Kenpo, Renshi Yodan (4.º Dan) em Chow Hoon Goshinjitsu / Kenpo Karate Jiu-Jitsu, o 3.º Dan em Kosho Ryu Kenpo, o 3.º Dan em TaihoJutsu e o 1.º Grau de Cinto Negro em Hawaiian Lua (Kaihewalu Lua). Conta igualmente com qualificação técnica em Bastão de Combate e Defesa Pessoal pela Federação Nacional do Jogo do Pau Português.</p><p>Possui formação profissional como Técnico de Exercício Físico, Formador Inicial de Treinadores e Instrutor de Defesa Pessoal e Dispositivos de Proteção e Segurança (certificado pelo Ministério da Justiça). Com uma vasta experiência no ensino individual e de grupo, iniciou o seu percurso de instrução marcial na Sociedade Filarmónica União Samorense (SFUS) em 2003, assumindo desde 2017 a liderança do corpo técnico da ADMSC, onde promove a autodefesa, o condicionamento físico e os valores éticos inerentes às artes marciais.</p></div>
+    </div>
+  </dialog>
+  
+  <section class="wrap-section faq" id="faq">
+    <div class="faq__intro">
+      <h2 class="h2">Perguntas frequentes</h2>
+      <p>Não encontras a resposta? <a href="#contactos">Fala connosco</a>.</p>
+    </div>
+    <div class="faq__list">
+            <details name="faq" open>
+        <summary>Qual é a idade mínima para começar?<i aria-hidden="true"></i></summary>
+        <p>[A PREENCHER]</p>
+      </details>
+            <details name="faq">
+        <summary>Preciso de experiência prévia?<i aria-hidden="true"></i></summary>
+        <p>[A PREENCHER]</p>
+      </details>
+            <details name="faq">
+        <summary>Qual a diferença entre Kenpo e Ju-Jitsu?<i aria-hidden="true"></i></summary>
+        <p>O Kenpo é um sistema de artes marciais com origens ligadas ao Chuan-Fa e à tradição do Templo Shaolin, uma disciplina completa de autodefesa e desenvolvimento pessoal. O Ju-Jitsu é uma arte marcial tradicional japonesa baseada em projeções, alavancas articulares, estrangulamentos e controlo do oponente, aproveitando a força do adversário.</p>
+      </details>
+            <details name="faq">
+        <summary>Onde são os treinos?<i aria-hidden="true"></i></summary>
+        <p>Rua Almirante Cândido dos Reis, 36-B, 2135-259 Samora Correia, Portugal.</p>
+      </details>
+            <details name="faq">
+        <summary>Posso fazer uma aula experimental?<i aria-hidden="true"></i></summary>
+        <p>Visite as nossas instalações e conheça de perto a nossa escola, ou deixe-nos uma mensagem no formulário de contacto. [A PREENCHER — detalhes da aula experimental]</p>
+      </details>
+            <details name="faq">
+        <summary>Que equipamento preciso?<i aria-hidden="true"></i></summary>
+        <p>[A PREENCHER]</p>
+      </details>
+            <details name="faq">
+        <summary>Quanto custa a mensalidade e a inscrição?<i aria-hidden="true"></i></summary>
+        <p>[A PREENCHER]</p>
+      </details>
+            <details name="faq">
+        <summary>Os atletas têm seguro desportivo?<i aria-hidden="true"></i></summary>
+        <p>[A PREENCHER]</p>
+      </details>
+          </div>
+  </section>
+
+    <section class="store" id="loja" data-store>
+    <div class="store__stage">
+      <span class="store__num" aria-hidden="true" data-store-num></span>
+      <div class="store__slides" data-store-slides>
+                        <div class="store__slide ph is-on">[FOTO 1 — atleta com produto vestido]</div>
+                                <div class="store__slide ph">[FOTO 2 — atleta com produto vestido]</div>
+                                <div class="store__slide ph">[FOTO 3 — atleta com produto vestido]</div>
+                      </div>
+      <img class="store__photo" alt="" data-store-photo hidden>
+      <div class="store__photo ph" data-store-nophoto hidden>[FOTO DO PRODUTO]</div>
+      <div class="store__progress" aria-hidden="true"><span data-store-bar></span></div>
+    </div>
+    <div class="store__panel">
+      <div class="store__top">
+        <h2 class="store__title">Loja</h2>
+        <a class="store__cart" href="#carrinho">Carrinho · <strong data-cart-count>0</strong></a>
+      </div>
+      <div class="store__info" aria-live="polite">
+        <div class="store__intro" data-store-intro>
+          <p class="store__name">Merchandising oficial da ADMSC</p>
+          <p class="store__hint">Os produtos vão aparecer aqui em breve.</p>
+        </div>
+        <form class="store__buy" method="post" action="#" data-store-form hidden>
+          <h3 class="store__name" data-store-name></h3>
+          <p class="store__price"><span data-store-price></span><s data-store-was></s></p>
+          <fieldset class="store__sizes">
+            <legend class="sr-only">Tamanho</legend>
+            <div class="store__size-list" data-store-sizes></div>
+          </fieldset>
+          <input type="hidden" name="quantidade" value="1">
+          <button disabled title="Desativado na versão de demonstração" class="btn btn--red store__add" type="submit">Adicionar ao carrinho</button>
+          <p class="store__msg" role="status" data-store-msg></p>
+        </form>
+      </div>
+      <div class="store__thumbs">
+                <span class="store__thumb store__thumb--ph ph">[PRODUTO 1]</span><span class="store__thumb store__thumb--ph ph">[PRODUTO 2]</span><span class="store__thumb store__thumb--ph ph">[PRODUTO 3]</span><span class="store__thumb store__thumb--ph ph">[PRODUTO 4]</span>              </div>
+    </div>
+    <script type="application/json" data-store-data>[]</script>
+  </section>
+
+  <section class="split contact" id="contactos">
+    <div class="split__text split__text--left split__text--tall">
+      <h2 class="h2">Vem treinar connosco</h2>
+      <p class="lead">Visita as nossas instalações e conhece de perto a nossa escola. O nosso empenho reside em proporcionar um ambiente seguro, profissional e focado no crescimento desportivo e pessoal de cada atleta.</p>
+      <div class="contact__data">
+        <div><strong>Morada</strong><span>Rua Almirante Cândido dos Reis, 36-B<br>2135-259 Samora Correia, Portugal</span><a class="contact__route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Almirante%20C%C3%A2ndido%20dos%20Reis%2C%2036-B%2C%202135-259%20Samora%20Correia%2C%20Portugal" target="_blank" rel="noopener">Como chegar</a></div>
+        <div><strong>Email</strong><a class="email" href="mailto:associacaodesportivamarcialsc@gmail.com">associacaodesportivamarcialsc@<wbr>gmail.com</a></div>
+        <div><strong>Telefone / WhatsApp</strong><a class="contact__tel" href="tel:+351912849179">(+351) 912 849 179</a><a class="contact__route" href="https://wa.me/351912849179" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+        <div><strong>Redes sociais</strong><span class="social"><a href="https://facebook.com/admsc19">Facebook</a><a href="https://instagram.com/admsc__">Instagram</a></span></div>
+      </div>
+            <form class="contact__form" method="post" action="#" novalidate data-contact>
+        <input type="hidden" name="_token" value="">
+        <div class="hp" aria-hidden="true"><label>Não preencher este campo<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="fld span2">Nome<input type="text" name="nome" autocomplete="name" required maxlength="100" value=""></label>
+        <label class="fld">Email<input type="email" name="email" autocomplete="email" required maxlength="255" value=""></label>
+        <label class="fld">Telefone <span class="fld__opt">(opcional)</span><input type="tel" name="telefone" autocomplete="tel" maxlength="30" value=""></label>
+        <label class="fld span2">Modalidade
+          <select name="modalidade" required>
+                        <option>Kenpo</option>
+                        <option>Ju-Jitsu</option>
+                        <option>Ainda não sei</option>
+                      </select>        </label>
+        <label class="fld span2">Mensagem<textarea name="mensagem" required maxlength="3000"></textarea></label>
+        <div class="span2">
+          <label class="consent"><input type="checkbox" name="consentimento" value="1" required><span>Aceito que a ADMSC use estes dados para me contactar, de acordo com a <a href="privacidade.html">política de privacidade</a>.</span></label>
+                  </div>
+        <button disabled title="Desativado na versão de demonstração" type="submit" class="btn btn--red span2">Enviar</button>
+        <p class="form-note span2" role="status" aria-live="polite" data-contact-status>Respondemos por email ou telefone.</p>
+      </form>
+    </div>
+  </section>
+
+    <dialog class="modal modal--cart" id="carrinho" aria-labelledby="carrinho-title">
+    <div class="modal__head">
+      <h2 id="carrinho-title">Carrinho</h2>
+      <a class="modal__close" href="#loja" data-modal-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+    <div class="cart-body" data-cart-body>
+      
+<div class="cart-empty">
+  <p>O carrinho está vazio.</p>
+  <a class="btn btn--line" href="#loja" data-modal-close="go">Ver a loja</a>
+</div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--account" id="conta" aria-labelledby="conta-title">
+  <div class="modal__head">
+    <div>
+      <h2 id="conta-title">Conta</h2>
+          </div>
+    <a class="modal__close" href="#inicio" data-modal-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </div>
+  
+    <div class="acc-tabs">
+    <input class="acc-tabs__radio" type="radio" name="acc-tab" id="acc-entrar" checked>
+    <input class="acc-tabs__radio" type="radio" name="acc-tab" id="acc-criar">
+    <input class="acc-tabs__radio" type="radio" name="acc-tab" id="acc-recuperar">
+    <div class="acc-tabs__bar" role="presentation">
+      <label for="acc-entrar">Entrar</label>
+      <label for="acc-criar">Criar conta</label>
+    </div>
+
+    <form class="acc-form acc-panel acc-panel--entrar" method="post" action="#" data-account novalidate>
+      <label class="fld">Email<input type="email" name="email" autocomplete="email" required maxlength="255"></label>
+      <label class="fld">Password<input type="password" name="password" autocomplete="current-password" required maxlength="200"></label>
+      <button disabled title="Desativado na versão de demonstração" class="btn btn--red" type="submit">Entrar</button>
+      <label class="acc-link" for="acc-recuperar">Esqueci-me da password</label>
+      <p class="form-note" role="status" data-account-status></p>
+    </form>
+
+    <form class="acc-form acc-panel acc-panel--criar" method="post" action="#" data-account novalidate>
+      <p class="acc-note">A criação de contas estará disponível em breve.</p>      <label class="fld">Nome<input type="text" name="nome" autocomplete="name" required maxlength="100"></label>
+      <label class="fld">Email<input type="email" name="email" autocomplete="email" required maxlength="255"></label>
+      <label class="fld">Password <span class="fld__opt">(pelo menos 10 caracteres)</span><input type="password" name="password" autocomplete="new-password" required minlength="10" maxlength="72"></label>
+      <div>
+        <label class="consent"><input type="checkbox" name="privacidade" value="1" required><span>Li e aceito a <a href="privacidade.html">política de privacidade</a>.</span></label>
+      </div>
+      <button class="btn btn--red" type="submit" disabled>Criar conta</button>
+      <p class="form-note">Vais receber um email para confirmar a conta. Com conta, os teus dados e o carrinho ficam guardados.</p>
+      <p class="form-note" role="status" data-account-status></p>
+    </form>
+
+    <form class="acc-form acc-panel acc-panel--recuperar" method="post" action="#" data-account novalidate>
+      <p class="modal__text">Escreve o email da tua conta. Vais receber um link para escolher uma nova password.</p>
+      <label class="fld">Email<input type="email" name="email" autocomplete="email" required maxlength="255"></label>
+      <button class="btn btn--red" type="submit" disabled>Enviar link</button>
+      <label class="acc-link" for="acc-entrar">Voltar a entrar</label>
+      <p class="form-note" role="status" data-account-status></p>
+    </form>
+  </div>
+
+  </dialog>
+
+
+  
+  <dialog class="modal modal--wide" id="noticias-todas" aria-labelledby="noticias-todas-title">
+    <div class="modal__head">
+      <h2 id="noticias-todas-title">Notícias</h2>
+      <a class="modal__close" href="#noticias" data-modal-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+        <p class="modal__text">Ainda não há notícias publicadas.</p>
+      </dialog>
+
+  
+    <dialog class="modal modal--wide" id="horarios" aria-labelledby="horarios-title">
+    <div class="modal__head">
+      <div>
+        <h2 id="horarios-title">Horários</h2>
+        <p class="modal__sub">Época desportiva 2026/2027</p>
+      </div>
+      <a class="modal__close" href="#academia" data-modal-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+
+    <div class="sched">
+      <table class="sched__table">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Hora</span></th><th scope="col">Segunda-feira</th><th scope="col">Terça-feira</th><th scope="col">Quarta-feira</th><th scope="col">Quinta-feira</th><th scope="col">Sexta-feira</th></tr>
+        </thead>
+        <tbody>
+                    <tr>
+            <th scope="row">18:00 – 18:45</th>
+                                        <td class="sched__class sched__class--kenpo"><strong>Infantis</strong><small>Kuroishi Ryu Kenpo</small></td>
+                                                      <td class="sched__empty"><span class="sr-only">Sem treino</span></td>
+                                                      <td class="sched__class sched__class--kenpo"><strong>Infantis</strong><small>Kuroishi Ryu Kenpo</small></td>
+                                                      <td class="sched__empty"><span class="sr-only">Sem treino</span></td>
+                                                        <td class="sched__off" rowspan="3">Sem treinos</td>                                    </tr>
+                    <tr>
+            <th scope="row">19:00 – 20:00</th>
+                                        <td class="sched__class sched__class--kenpo"><strong>Iniciados</strong><small>Kuroishi Ryu Kenpo</small></td>
+                                                      <td class="sched__class sched__class--kenpo"><strong>Juvenis</strong><small>Kuroishi Ryu Kenpo</small></td>
+                                                      <td class="sched__class sched__class--kenpo"><strong>Iniciados</strong><small>Kuroishi Ryu Kenpo</small></td>
+                                                      <td class="sched__class sched__class--kenpo"><strong>Juvenis</strong><small>Kuroishi Ryu Kenpo</small></td>
+                                                                                            </tr>
+                    <tr>
+            <th scope="row">20:00 – 21:15</th>
+                                        <td class="sched__class sched__class--jujitsu"><small>Kuroishi Ryu</small><strong>Ju-Jitsu</strong></td>
+                                                      <td class="sched__class sched__class--kenpo"><strong>Seniores</strong><small>Kuroishi Ryu Kenpo</small></td>
+                                                      <td class="sched__class sched__class--jujitsu"><small>Kuroishi Ryu</small><strong>Ju-Jitsu</strong></td>
+                                                      <td class="sched__class sched__class--kenpo"><strong>Seniores</strong><small>Kuroishi Ryu Kenpo</small></td>
+                                                                                            </tr>
+                  </tbody>
+      </table>
+
+      <div class="sched__days">
+                <section class="sched__day">
+          <h3>Segunda-feira</h3>
+                    <ul>
+                        <li class="sched__class sched__class--kenpo"><span class="sched__time">18:00 – 18:45</span><span><strong>Infantis</strong><small>Kuroishi Ryu Kenpo</small></span></li>
+                        <li class="sched__class sched__class--kenpo"><span class="sched__time">19:00 – 20:00</span><span><strong>Iniciados</strong><small>Kuroishi Ryu Kenpo</small></span></li>
+                        <li class="sched__class sched__class--jujitsu"><span class="sched__time">20:00 – 21:15</span><span><small>Kuroishi Ryu</small><strong>Ju-Jitsu</strong></span></li>
+                      </ul>
+                  </section>
+                <section class="sched__day">
+          <h3>Terça-feira</h3>
+                    <ul>
+                        <li class="sched__class sched__class--kenpo"><span class="sched__time">19:00 – 20:00</span><span><strong>Juvenis</strong><small>Kuroishi Ryu Kenpo</small></span></li>
+                        <li class="sched__class sched__class--kenpo"><span class="sched__time">20:00 – 21:15</span><span><strong>Seniores</strong><small>Kuroishi Ryu Kenpo</small></span></li>
+                      </ul>
+                  </section>
+                <section class="sched__day">
+          <h3>Quarta-feira</h3>
+                    <ul>
+                        <li class="sched__class sched__class--kenpo"><span class="sched__time">18:00 – 18:45</span><span><strong>Infantis</strong><small>Kuroishi Ryu Kenpo</small></span></li>
+                        <li class="sched__class sched__class--kenpo"><span class="sched__time">19:00 – 20:00</span><span><strong>Iniciados</strong><small>Kuroishi Ryu Kenpo</small></span></li>
+                        <li class="sched__class sched__class--jujitsu"><span class="sched__time">20:00 – 21:15</span><span><small>Kuroishi Ryu</small><strong>Ju-Jitsu</strong></span></li>
+                      </ul>
+                  </section>
+                <section class="sched__day">
+          <h3>Quinta-feira</h3>
+                    <ul>
+                        <li class="sched__class sched__class--kenpo"><span class="sched__time">19:00 – 20:00</span><span><strong>Juvenis</strong><small>Kuroishi Ryu Kenpo</small></span></li>
+                        <li class="sched__class sched__class--kenpo"><span class="sched__time">20:00 – 21:15</span><span><strong>Seniores</strong><small>Kuroishi Ryu Kenpo</small></span></li>
+                      </ul>
+                  </section>
+                <section class="sched__day">
+          <h3>Sexta-feira</h3>
+                    <p class="modal__text">Sem treinos.</p>
+                  </section>
+              </div>
+    </div>
+
+    <div class="sched__foot">
+      <p class="sched__legend"><span class="sched__key sched__key--kenpo">Kenpo</span><span class="sched__key sched__key--jujitsu">Ju-Jitsu</span></p>
+      <p class="form-note">Em vigor a partir de 31 de agosto de 2026. Horários sujeitos a alteração, mediante aviso prévio.</p>
+    </div>
+    <a class="btn btn--red" href="#contactos" data-modal-close="go">Inscreve-te</a>
+  </dialog>
+
+      <dialog class="modal modal--wide" id="modalidade-kenpo" aria-labelledby="modalidade-kenpo-title">
+    <div class="modal__head">
+      <h2 id="modalidade-kenpo-title">Kenpo</h2>
+      <a class="modal__close" href="#modalidades" data-modal-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+    <div class="mod">
+      <div class="mod__intro">
+        <div class="prose">
+          <p>O Kenpo é um sistema de artes marciais com origens históricas ligadas ao Chuan-Fa ou &quot;Lei do Punho&quot;. Com raízes associadas à tradição do Templo Shaolin e aos exercícios originais desenvolvidos para fortalecer o corpo e a mente dos praticantes, o Kenpo é uma disciplina completa de autodefesa e desenvolvimento pessoal.</p>        </div>
+        <div class="ph mod__photo">[FOTO — Kenpo]</div>
+      </div>
+      <div class="modal__group">
+        <h3>Benefícios da prática</h3>
+        <ul>
+          <li><strong>Para Crianças</strong> — Promove a disciplina, o autocontrolo, o respeito pelas regras e a coordenação motora fundamental para o crescimento saudável. Fortalece a confiança e o espírito de equipa.</li><li><strong>Para Adultos</strong> — Melhora a condição física geral, a força e a flexibilidade. Desenvolve técnicas eficazes de autodefesa, auxiliando igualmente na redução do stresse e no reforço da autoconfiança e resiliência diárias.</li>        </ul>
+      </div>
+      <div class="modal__group">
+        <h3>Classes disponíveis</h3>
+        <p class="modal__text">A oferta formativa de Kenpo está organizada em quatro classes preparadas para responder às exigências de cada etapa de desenvolvimento:</p>        <ul>
+          <li class="mod__class"><strong>Infantis</strong><span>3–6 anos · seg. e qua., 18:00–18:45</span></li><li class="mod__class"><strong>Iniciados</strong><span>7–10 anos · seg. e qua., 19:00–20:00</span></li><li class="mod__class"><strong>Juvenis</strong><span>11–13 anos · ter. e qui., 19:00–20:00</span></li><li class="mod__class"><strong>Seniores</strong><span>14+ anos · ter. e qui., 20:00–21:15</span></li>        </ul>
+      </div>
+      <a class="btn btn--red" href="#contactos" data-modal-close="go">Inscreve-te</a>
+    </div>
+  </dialog>
+    <dialog class="modal modal--wide" id="modalidade-ju-jitsu" aria-labelledby="modalidade-ju-jitsu-title">
+    <div class="modal__head">
+      <h2 id="modalidade-ju-jitsu-title">Ju-Jitsu</h2>
+      <a class="modal__close" href="#modalidades" data-modal-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+    <div class="mod">
+      <div class="mod__intro">
+        <div class="prose">
+          <p>O Ju-Jitsu é uma arte marcial tradicional japonesa cujo significado se traduz em &quot;arte da flexibilidade&quot; ou &quot;arte da doçura&quot;. Esta disciplina baseia-se na aplicação de técnicas eficientes de projeções, alavancas articulares, estrangulamentos e controlo do oponente, permitindo maximizar a eficácia através do aproveitamento da força do adversário.</p><p>Distingue-se de abordagens desportivas modernas por integrar um estudo abrangente de autodefesa pessoal, incluindo trabalho a mãos vazias e o conhecimento de técnicas tradicionais.</p>        </div>
+        <div class="ph mod__photo">[FOTO — Ju-Jitsu]</div>
+      </div>
+      <div class="modal__group">
+        <h3>Benefícios da prática</h3>
+        <ul>
+          <li><strong>Condicionamento Físico</strong> — Treino integral que desenvolve equilíbrio, agilidade, coordenação e resistência.</li><li><strong>Autodefesa Eficaz</strong> — Aprendizagem de conceitos e técnicas pragmáticas para neutralizar agressões de forma segura.</li><li><strong>Equilíbrio Mental</strong> — Exercício focado na gestão do stresse, no foco, na tomada de decisão sob pressão e no fortalecimento da autoestimulação positiva.</li>        </ul>
+      </div>
+      <div class="modal__group">
+        <h3>Classes disponíveis</h3>
+                <ul>
+          <li class="mod__class"><strong>Ju-Jitsu Sénior</strong><span>Todas as idades · seg. e qua., 20:00–21:15</span></li>        </ul>
+      </div>
+      <a class="btn btn--red" href="#contactos" data-modal-close="go">Inscreve-te</a>
+    </div>
+  </dialog>
+  </main>
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <img class="brand__logo" src="assets/img/simbolo-admsc-sm.png?v=1794233685" width="160" height="160" alt="">
+        <div>
+          <strong>ADMSC</strong>
+          <span>Associação Desportiva Marcial Samora Correia</span>
+        </div>
+      </div>
+      <div class="site-footer__col">
+        <strong>Morada</strong>
+        <span>Rua Almirante Cândido dos Reis, 36-B<br>2135-259 Samora Correia, Portugal</span>
+      </div>
+      <div class="site-footer__col">
+        <strong>Contactos</strong>
+        <a class="email" href="mailto:associacaodesportivamarcialsc@gmail.com">associacaodesportivamarcialsc@<wbr>gmail.com</a>
+        <a href="tel:+351912849179">Telefone (+351) 912 849 179</a>
+        <a href="https://wa.me/351912849179" target="_blank" rel="noopener">WhatsApp</a>
+        <div class="social">
+          <a href="https://facebook.com/admsc19">Facebook</a>
+          <a href="https://instagram.com/admsc__">Instagram</a>
+        </div>
+      </div>
+      <nav class="site-footer__nav" aria-label="Rodapé">
+        <a href="#modalidades">Modalidades</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#loja">Loja</a>
+        <a href="#faq">Perguntas frequentes</a>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <span>© 2026 ADMSC — Associação Desportiva Marcial Samora Correia</span>
+      <div>
+        <a href="privacidade.html">Política de privacidade</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="termos.html">Termos e condições</a>
+        <a href="trocas-e-devolucoes.html">Trocas e devoluções</a>
+        <a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<p class="demo-note">Versão de demonstração: contas, compras e formulários estão desativados.</p>
+</body>
+</html>

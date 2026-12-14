@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada — ADMSC</title>
+<meta name="description" content="Página não encontrada.">
+<link rel="icon" href="assets/img/favicon-48.png?v=1794240853" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=1794240853">
+<link rel="preload" href="assets/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=1797212655">
+<script>
+document.documentElement.classList.add('js');
+/* Com WebGL 2, o cinto aparece só em 3D: o cinto em SVG (alternativa) não chega a ser desenhado. */
+if ('WebGL2RenderingContext' in window && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('gl3d');
+  /* Estandarte 3D do hero: se vai ser carregado, o PNG do pendão antigo nunca aparece (volta só se o 3D falhar). */
+  var net = navigator.connection;
+  if ('ResizeObserver' in window && !(net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || '')))) document.documentElement.classList.add('flag3d');
+}
+</script>
+<script src="assets/js/site.js?v=1797212655" defer></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/demo.js"></script>
+</head>
+<body>
+<header class="site-header site-header--solid">
+  <nav class="site-nav" aria-label="Principal">
+    <a class="brand" href="./" aria-label="ADMSC — Início">
+      <img class="brand__logo" src="assets/img/simbolo-admsc-sm.png?v=1794233685" width="160" height="160" alt="">
+      <span class="brand__name">ADMSC</span>
+    </a>
+
+    <ul class="menu">
+      <li><a href="./">Início</a></li>
+      <li class="menu__has-sub">
+        <a href="./#modalidades">Modalidades <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></a>
+        <div class="submenu">
+          <a href="./#kenpo">Kenpo</a>
+          <a href="./#jujitsu">Ju-Jitsu</a>
+        </div>
+      </li>
+            <li><a href="./#sobre">Sobre Nós</a></li>
+            <li><a href="./#senseis">Senseis</a></li>
+            <li><a href="./#loja">Loja</a></li>
+            <li><a href="./#corpos-sociais">Associação</a></li>
+            <li><a href="./#contactos">Contactos</a></li>
+          </ul>
+
+    <div class="actions">
+      <a class="cart" href="./#carrinho" aria-label="Carrinho, 0 artigos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart__count">0</span>
+      </a>
+      <a class="login" href="./#conta">Login</a>
+      <a class="signup" href="./#contactos">Inscreve-te</a>
+
+      <details class="mobile-nav">
+        <summary aria-label="Menu">
+          <svg class="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M9 17h12"/></svg>
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </summary>
+        <div class="mobile-nav__panel">
+          <span class="mobile-nav__brand">ADMSC</span>
+          <div class="mobile-nav__links">
+            <a href="./">Início</a>
+            <span class="mobile-nav__group">Modalidades</span>
+            <a class="sub" href="./#kenpo">Kenpo</a>
+            <a class="sub" href="./#jujitsu">Ju-Jitsu</a>
+                        <a href="./#sobre">Sobre Nós</a>
+                        <a href="./#senseis">Senseis</a>
+                        <a href="./#loja">Loja</a>
+                        <a href="./#corpos-sociais">Associação</a>
+                        <a href="./#contactos">Contactos</a>
+                      </div>
+          <div class="mobile-nav__cta">
+            <a class="btn btn--line" href="./#conta">Login</a>
+            <a class="btn btn--red" href="./#contactos">Inscreve-te</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </nav>
+</header>
+<main class="simple">
+  <h1>Página não encontrada</h1>
+    <p>A página que procura não existe ou foi movida.</p>
+  </main>
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <img class="brand__logo" src="assets/img/simbolo-admsc-sm.png?v=1794233685" width="160" height="160" alt="">
+        <div>
+          <strong>ADMSC</strong>
+          <span>Associação Desportiva Marcial Samora Correia</span>
+        </div>
+      </div>
+      <div class="site-footer__col">
+        <strong>Morada</strong>
+        <span>Rua Almirante Cândido dos Reis, 36-B<br>2135-259 Samora Correia, Portugal</span>
+      </div>
+      <div class="site-footer__col">
+        <strong>Contactos</strong>
+        <a class="email" href="mailto:associacaodesportivamarcialsc@gmail.com">associacaodesportivamarcialsc@<wbr>gmail.com</a>
+        <a href="tel:+351912849179">Telefone (+351) 912 849 179</a>
+        <a href="https://wa.me/351912849179" target="_blank" rel="noopener">WhatsApp</a>
+        <div class="social">
+          <a href="https://facebook.com/admsc19">Facebook</a>
+          <a href="https://instagram.com/admsc__">Instagram</a>
+        </div>
+      </div>
+      <nav class="site-footer__nav" aria-label="Rodapé">
+        <a href="./#modalidades">Modalidades</a>
+        <a href="./#noticias">Notícias</a>
+        <a href="./#calendario">Calendário</a>
+        <a href="./#loja">Loja</a>
+        <a href="./#faq">Perguntas frequentes</a>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <span>© 2026 ADMSC — Associação Desportiva Marcial Samora Correia</span>
+      <div>
+        <a href="privacidade.html">Política de privacidade</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="termos.html">Termos e condições</a>
+        <a href="trocas-e-devolucoes.html">Trocas e devoluções</a>
+        <a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<p class="demo-note">Versão de demonstração: contas, compras e formulários estão desativados.</p>
+</body>
+</html>
